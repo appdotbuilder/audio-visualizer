@@ -1,9 +1,18 @@
+import { db } from '../db';
+import { visualSnapshotsTable } from '../db/schema';
+import { eq } from 'drizzle-orm';
 import { type GetVisualSnapshotsByAudioIdInput, type VisualSnapshot } from '../schema';
 
 export const getVisualSnapshotsByAudioId = async (input: GetVisualSnapshotsByAudioIdInput): Promise<VisualSnapshot[]> => {
-    // This is a placeholder declaration! Real code should be implemented here.
-    // The goal of this handler is to fetch all visual snapshots associated with a specific audio file.
-    // Should return an empty array if no snapshots are found for the given audio file ID.
-    // This will be used to display previously saved visualizations for an audio file.
-    return [];
+  try {
+    const results = await db.select()
+      .from(visualSnapshotsTable)
+      .where(eq(visualSnapshotsTable.audio_file_id, input.audio_file_id))
+      .execute();
+
+    return results;
+  } catch (error) {
+    console.error('Failed to get visual snapshots by audio ID:', error);
+    throw error;
+  }
 };
